@@ -1,5 +1,22 @@
+# Dependencies & build output
 node_modules
 dist
 .vite
+
+# Logs & system
 *.log
 .DS_Store
+
+# Secrets — never commit any env file (defense in depth; the app has no secrets today)
+.env
+.env.*
+*.local
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Coverage / cache
+coverage
+.cache

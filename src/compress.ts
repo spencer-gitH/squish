@@ -1,5 +1,4 @@
 import imageCompression from "browser-image-compression";
-import heic2any from "heic2any";
 
 export type CompressStatus = "ok" | "passthrough" | "warn-quality" | "error";
 
@@ -26,6 +25,7 @@ export async function compressFile(file: File, targetBytes: number): Promise<Com
   let workingType = file.type || guessMimeFromName(originalName);
 
   if (workingType === "image/heic" || workingType === "image/heif" || HEIC_EXT.test(originalName)) {
+    const { default: heic2any } = await import("heic2any");
     const converted = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
     working = Array.isArray(converted) ? converted[0] : converted;
     workingType = "image/jpeg";
@@ -58,8 +58,6 @@ export async function compressFile(file: File, targetBytes: number): Promise<Com
     useWebWorker: true,
     initialQuality: 0.85,
     fileType: convertToJpeg ? "image/jpeg" : workingType || undefined,
-    alwaysKeepResolution: false,
-    libURL: undefined,
   });
 
   const outBlob: Blob = compressed;
