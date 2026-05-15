@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Squish — image compressor</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1E88E5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Reusable Squish mark -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="squish-mark" viewBox="0 0 320 380">
+          <clipPath id="squish-doc-clip">
+            <path d="M40 16 H220 L296 92 V348 Q296 364 280 364 H40 Q24 364 24 348 V32 Q24 16 40 16 Z" />
+          </clipPath>
+          <g clip-path="url(#squish-doc-clip)">
+            <rect x="0" y="0" width="320" height="380" fill="#1E88E5" />
+            <path d="M220 16 L296 92 L220 92 Z" fill="#7EC0F5" />
+            <path d="M220 16 L220 92 L296 92" fill="none" stroke="#5EA9E2" stroke-width="2" />
+            <rect x="40" y="200" width="240" height="116" rx="8" fill="#0F4F8C" />
+            <ellipse cx="118" cy="256" rx="18" ry="22" fill="#0A0F14" />
+            <ellipse cx="202" cy="256" rx="18" ry="22" fill="#0A0F14" />
+            <ellipse cx="111" cy="248" rx="5" ry="6" fill="#ffffff" />
+            <ellipse cx="195" cy="248" rx="5" ry="6" fill="#ffffff" />
+            <path d="M150 262 Q160 274 170 262" fill="none" stroke="#0A0F14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="86" cy="278" rx="9" ry="5" fill="#F49AB6" />
+            <ellipse cx="234" cy="278" rx="9" ry="5" fill="#F49AB6" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="app" data-has-files="false">
+      <header class="app-header">
+        <div class="wordmark">
+          <svg class="wordmark-icon" width="24" height="29" viewBox="0 0 320 380" aria-hidden="true">
+            <use href="#squish-mark" />
+          </svg>
+          <span class="wordmark-text">Squish</span>
+        </div>
+        <p class="tagline">Compress images to a target file size.</p>
+      </header>
+
+      <section class="controls">
+        <label class="size-control">
+          <span class="size-label">Target</span>
+          <div class="size-input">
+            <input id="target-size" type="number" min="1" step="1" value="100" />
+            <select id="target-unit">
+              <option value="KB" selected>KB</option>
+              <option value="MB">MB</option>
+            </select>
+          </div>
+        </label>
+        <div class="actions">
+          <button id="clear-btn" type="button" class="btn btn-ghost" disabled>Clear</button>
+          <button id="download-zip-btn" type="button" class="btn btn-primary" disabled>
+            <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download all as ZIP
+          </button>
+        </div>
+      </section>
+
+      <section id="dropzone" class="dropzone">
+        <svg class="dropzone-mark" width="84" height="100" viewBox="0 0 320 380" aria-hidden="true">
+          <use href="#squish-mark" />
+        </svg>
+        <p class="dropzone-text">
+          Drop images here, or
+          <label class="file-picker">
+            <span>browse</span>
+            <input id="file-input" type="file" multiple accept="image/*,.heic,.heif" hidden />
+          </label>
+        </p>
+        <p class="dropzone-hint">JPEG, PNG, WebP, HEIC · multiple files OK</p>
+      </section>
+
+      <ul id="file-list" class="file-list"></ul>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
